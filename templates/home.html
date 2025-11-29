@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Mi Aplicación{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    {% if user.is_authenticated %}
+        <div class="welcome-box">
+            <h1>¡Bienvenido a Mi Aplicación!</h1>
+            <p>Hola {{ user.first_name|default:user.username }}, nos alegra tenerte aquí.</p>
+            
+            <div class="user-info">
+                <h3>Tu Información</h3>
+                <ul>
+                    <li><strong>Usuario:</strong> {{ user.username }}</li>
+                    <li><strong>Email:</strong> {{ user.email }}</li>
+                    <li><strong>Miembro desde:</strong> {{ user.date_joined|date:"d/m/Y" }}</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <a href="{% url 'profile' %}" class="btn btn-secondary">Ver Perfil Completo</a>
+                <a href="{% url 'logout' %}" class="btn btn-danger">Cerrar Sesión</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="welcome-box">
+            <h1>Bienvenido a Mi Aplicación</h1>
+            <p>Debes iniciar sesión o registrarte para continuar.</p>
+            
+            <div class="action-buttons">
+                <a href="{% url 'login' %}" class="btn btn-primary">Iniciar Sesión</a>
+                <a href="{% url 'register' %}" class="btn btn-secondary">Crear Cuenta</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
